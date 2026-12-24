@@ -1,0 +1,41 @@
+title: "[Correction] "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for checking. Please say which version of the guide you have, where the mistake is, what it should say, and how you know.
+  - type: input
+    id: version
+    attributes:
+      label: Version of the guide
+      description: It is on the first page, for example "Version 1.0".
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where is the mistake?
+      description: The chapter and section, the figure or table, or the question number, for example "Section 8.3, Example 8.1".
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How do you know?
+      description: Your calculation, or a source precise enough that another reader can find it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: House rules
+      options:
+        - label: I have read the house rules (CODE_OF_CONDUCT.md).
+          required: true

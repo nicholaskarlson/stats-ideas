@@ -1,0 +1,32 @@
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions about the ideas in the guide are welcome, including simple ones. Please say where in the guide you are and what you have tried.
+  - type: input
+    id: where
+    attributes:
+      label: Where in the guide?
+      description: The chapter and section, or the question number, for example "Try it 4.5".
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried? (optional)
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: House rules
+      options:
+        - label: I have read the house rules (CODE_OF_CONDUCT.md).
+          required: true
+        - label: This is not a question from graded work that I am meant to do on my own.
+          required: true

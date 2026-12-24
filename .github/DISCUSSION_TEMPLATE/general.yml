@@ -1,0 +1,18 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Anything else about the guide. For a mistake, please use Corrections; for a question about an idea, Q&A.
+  - type: textarea
+    id: comment
+    attributes:
+      label: Your comment
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: House rules
+      options:
+        - label: I have read the house rules (CODE_OF_CONDUCT.md).
+          required: true

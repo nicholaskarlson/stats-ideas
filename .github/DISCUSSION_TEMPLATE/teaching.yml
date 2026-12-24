@@ -1,0 +1,24 @@
+labels: ["teaching"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For teachers who have used the guide, or are thinking of it. Please don't name students or post their work.
+  - type: input
+    id: course
+    attributes:
+      label: Course and level (optional)
+      description: For example "introductory statistics, first year of college", or "self-study group".
+  - type: textarea
+    id: what
+    attributes:
+      label: What worked, what didn't, and what would help?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: House rules
+      options:
+        - label: I have read the house rules (CODE_OF_CONDUCT.md).
+          required: true

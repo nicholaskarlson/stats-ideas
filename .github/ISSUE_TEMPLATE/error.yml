@@ -1,0 +1,24 @@
+name: A specific error
+description: A wrong number, a broken link, or a typo in the guide.
+labels: ["error"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version of the guide
+      description: It is on the first page, for example "Version 1.0".
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: The chapter and section, the figure or table, or the question number.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
