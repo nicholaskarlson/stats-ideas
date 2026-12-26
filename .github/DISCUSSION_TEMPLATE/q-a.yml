@@ -3,7 +3,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        Questions about the ideas in the guide are welcome, including simple ones. Please say where in the guide you are and what you have tried.
+        Questions about the ideas in the guides are welcome, including simple ones. Please say where in the guide you are and what you have tried.
+  - type: dropdown
+    id: guide
+    attributes:
+      label: Which guide?
+      options:
+        - "Chance First (Part 1)"
+        - "Undergraduate Statistics, a Second Course (Part 2)"
+        - "Both, or neither"
+    validations:
+      required: true
   - type: input
     id: where
     attributes:

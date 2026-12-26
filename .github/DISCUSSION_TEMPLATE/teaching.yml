@@ -3,7 +3,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        For teachers who have used the guide, or are thinking of it. Please don't name students or post their work.
+        For teachers who have used a guide, or are thinking of it. Please don't name students or post their work.
+  - type: dropdown
+    id: guide
+    attributes:
+      label: Which guide?
+      options:
+        - "Chance First (Part 1)"
+        - "Undergraduate Statistics, a Second Course (Part 2)"
+        - "Both, or neither"
+    validations:
+      required: true
   - type: input
     id: course
     attributes:

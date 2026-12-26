@@ -1,17 +1,19 @@
 # Taking part
 
-Thank you for reading the guide closely. There are four ways to help.
+Thank you for reading the guides closely. There are four ways to help.
 
 1. **Report a mistake** in Discussions, under **Corrections**. The form
    asks for:
+   - which guide, *Chance First* (Part 1) or *Undergraduate Statistics,
+     a Second Course* (Part 2);
    - the version of the guide (it is on the first page, for example
      "Version 1.0");
    - where the mistake is: the chapter and section, the figure or table,
      or the question number;
    - what is wrong, and what it should say;
    - how you know: your calculation, or a source.
-2. **Ask a question** in Discussions, under **Q&A**: say where in the
-   guide you are, and what you have tried. Questions about the ideas are
+2. **Ask a question** in Discussions, under **Q&A**: say which guide,
+   where in it you are, and what you have tried. Questions about the ideas are
    welcome; questions copied from graded work are not (see
    `CODE_OF_CONDUCT.md`).
 3. **Report one specific error** as an Issue, if it needs no discussion:

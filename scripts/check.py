@@ -3,8 +3,9 @@
     python3 scripts/check.py
 
 Each discussion form must be named for a category slug listed in docs/SETUP.md, use only labels
-that SETUP creates, and require the house rules; the corrections log must keep its columns; links
-must be https://. A problem is printed and the program exits with status 1.
+that SETUP creates, ask which guide the post is about, and require the house rules; the corrections
+log must have a section for each guide and keep its columns; links must be https://. A problem is
+printed and the program exits with status 1.
 """
 
 from __future__ import annotations
@@ -17,6 +18,24 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMS = {"corrections", "q-a", "teaching", "general"}
 DISCUSSIONS = "https://github.com/nicholaskarlson/stats-ideas/discussions"
 COLUMNS = ["Reported", "In version", "Where", "What was wrong", "Fixed in", "Thanks to"]
+# the two guides that share this repository: (title as the forms give it, title in CORRECTIONS.md, page)
+GUIDES = [
+    ("Chance First (Part 1)", "Chance First: Probability and Statistics from High School Algebra",
+     "https://nekpress.ca/chance-first/"),
+    ("Undergraduate Statistics, a Second Course (Part 2)",
+     "Undergraduate Statistics, a Second Course: Research Design, Regression, ANOVA, and Rank Methods from High School Algebra",
+     "https://nekpress.ca/second-course/"),
+]
+
+
+def asks_guide(where: str, body: str) -> list[str]:
+    m = re.search(r"  - type: dropdown\n    id: guide\n(.*?)(?=\n  - type:|\Z)", body, re.S)
+    if not m:
+        return [f"{where}: must ask which guide (a dropdown with id: guide)"]
+    out = [f"{where}: the guide dropdown lacks \"{g}\"" for g, _, _ in GUIDES if f'- "{g}"' not in m.group(1)]
+    if "required: true" not in m.group(1):
+        out.append(f"{where}: the guide dropdown must be required")
+    return out
 REQUIRED = [
     "README.md", "LICENSE", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "CORRECTIONS.md",
     "docs/WHY_GITHUB.md", "docs/SETUP.md", ".github/ISSUE_TEMPLATE/config.yml",
@@ -62,6 +81,8 @@ def check_forms() -> list[str]:
             out.append(f"{where}: an id is used twice")
         if not re.search(r"I have read the house rules \(CODE_OF_CONDUCT\.md\)\.\n\s+required: true", body):
             out.append(f"{where}: must require the house rules checkbox")
+        out += asks_guide(where, body)
+    out += asks_guide(".github/ISSUE_TEMPLATE/error.yml", text(".github/ISSUE_TEMPLATE/error.yml"))
     config = text(".github/ISSUE_TEMPLATE/config.yml")
     if "blank_issues_enabled: false" not in config or DISCUSSIONS not in config:
         out.append(".github/ISSUE_TEMPLATE/config.yml: blank issues must be off, with a link to Discussions")
@@ -70,22 +91,31 @@ def check_forms() -> list[str]:
 
 def check_corrections() -> list[str]:
     out = []
-    rows = [line for line in text("CORRECTIONS.md").splitlines() if line.startswith("|")]
-    if not rows:
-        return ["CORRECTIONS.md: the table is missing"]
-    header = [c.strip() for c in rows[0].strip("|").split("|")]
-    if header != COLUMNS:
-        out.append(f"CORRECTIONS.md: columns are {header}, expected {COLUMNS}")
-    for n, row in enumerate(rows[2:], start=1):
-        cells = [c.strip() for c in row.strip("|").split("|")]
-        if len(cells) != len(COLUMNS):
-            out.append(f"CORRECTIONS.md row {n}: {len(cells)} cells, expected {len(COLUMNS)}")
+    log = text("CORRECTIONS.md")
+    sections = re.split(r"^## ", log, flags=re.M)[1:]
+    titles = [sec.split("\n", 1)[0].strip() for sec in sections]
+    if titles != [t for _, t, _ in GUIDES]:
+        out.append(f"CORRECTIONS.md: sections are {titles}, expected one for each guide, in order")
+    for sec, (_, title, page) in zip(sections, GUIDES):
+        if f"The guide's page: {page}" not in sec:
+            out.append(f"CORRECTIONS.md, {title[:30]}...: must give the guide's page, {page}")
+        rows = [line for line in sec.splitlines() if line.startswith("|")]
+        if not rows:
+            out.append(f"CORRECTIONS.md, {title[:30]}...: the table is missing")
             continue
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", cells[0]):
-            out.append(f"CORRECTIONS.md row {n}: Reported should be a date, YYYY-MM-DD")
-        for col in (1, 4):
-            if cells[col] and not re.fullmatch(r"\d+\.\d+(\.\d+)?", cells[col]):
-                out.append(f"CORRECTIONS.md row {n}: {COLUMNS[col]} should be a version such as 1.1")
+        header = [c.strip() for c in rows[0].strip("|").split("|")]
+        if header != COLUMNS:
+            out.append(f"CORRECTIONS.md, {title[:30]}...: columns are {header}, expected {COLUMNS}")
+        for n, row in enumerate(rows[2:], start=1):
+            cells = [c.strip() for c in row.strip("|").split("|")]
+            if len(cells) != len(COLUMNS):
+                out.append(f"CORRECTIONS.md, {title[:30]}... row {n}: {len(cells)} cells, expected {len(COLUMNS)}")
+                continue
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", cells[0]):
+                out.append(f"CORRECTIONS.md, {title[:30]}... row {n}: Reported should be a date, YYYY-MM-DD")
+            for col in (1, 4):
+                if cells[col] and not re.fullmatch(r"\d+\.\d+(\.\d+)?", cells[col]):
+                    out.append(f"CORRECTIONS.md, {title[:30]}... row {n}: {COLUMNS[col]} should be a version such as 1.1")
     return out
 
 
@@ -99,8 +129,11 @@ def check_text() -> list[str]:
             out.append(f"{rel}: insecure link {m.group(0)}")
         if p.suffix == ".md" and re.search(r"\bAP\b", body):
             out.append(f"{rel}: names AP; this repository does not")
-    if "https://nekpress.ca/chance-first/" not in text("README.md"):
-        out.append("README.md: must link the guide's page, https://nekpress.ca/chance-first/")
+    for _, title, page in GUIDES:
+        if page not in text("README.md"):
+            out.append(f"README.md: must link the page of {title[:30]}..., {page}")
+        if page not in text("docs/SETUP.md"):
+            out.append(f"docs/SETUP.md: the welcome post must give {page}")
     return out
 
 
@@ -113,7 +146,7 @@ def main() -> int:
     if problems:
         print(f"STATS_IDEAS_CHECK_FAILED {len(problems)} problems")
         return 1
-    print(f"STATS_IDEAS_CHECK_OK forms={len(FORMS)}")
+    print(f"STATS_IDEAS_CHECK_OK forms={len(FORMS)} guides={len(GUIDES)}")
     return 0
 
 

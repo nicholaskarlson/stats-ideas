@@ -2,7 +2,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        Anything else about the guide. For a mistake, please use Corrections; for a question about an idea, Q&A.
+        Anything else about the guides. For a mistake, please use Corrections; for a question about an idea, Q&A.
+  - type: dropdown
+    id: guide
+    attributes:
+      label: Which guide?
+      options:
+        - "Chance First (Part 1)"
+        - "Undergraduate Statistics, a Second Course (Part 2)"
+        - "Both, or neither"
+    validations:
+      required: true
   - type: textarea
     id: comment
     attributes:

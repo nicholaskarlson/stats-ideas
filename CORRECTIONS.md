@@ -11,3 +11,12 @@ The guide's page: https://nekpress.ca/chance-first/
 | --- | --- | --- | --- | --- | --- |
 
 None yet.
+
+## Undergraduate Statistics, a Second Course: Research Design, Regression, ANOVA, and Rank Methods from High School Algebra
+
+The guide's page: https://nekpress.ca/second-course/
+
+| Reported | In version | Where | What was wrong | Fixed in | Thanks to |
+| --- | --- | --- | --- | --- | --- |
+
+None yet.

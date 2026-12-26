@@ -14,7 +14,7 @@ git init -b main
 git add -A
 git commit -m "stats-ideas v0.1: discussion and corrections for Chance First"
 gh repo create nicholaskarlson/stats-ideas --private --source=. --push \
-  --description "Questions, corrections and discussion for NEKpress's free guides to probability and statistics, starting with Chance First" \
+  --description "Questions, corrections and discussion for NEKpress's free statistics guides: Chance First (Part 1) and Undergraduate Statistics, a Second Course (Part 2)" \
   --homepage "https://nekpress.ca/chance-first/"
 gh repo edit nicholaskarlson/stats-ideas --enable-discussions --enable-issues --enable-wiki=false --enable-projects=false
 ```
@@ -35,7 +35,7 @@ discussion" format:
 
 | Name | Slug GitHub makes | Description |
 | --- | --- | --- |
-| Corrections | `corrections` | A number, word or answer in the guide that is wrong |
+| Corrections | `corrections` | A number, word, answer or line of R in a guide that is wrong |
 | Teaching | `teaching` | For teachers: what worked, and what would help |
 
 The form files in `.github/DISCUSSION_TEMPLATE/` are named for the slugs
@@ -45,21 +45,23 @@ and **Show and tell**, or keep them, as you prefer.
 
 Then pin a first post in **Announcements**:
 
-> **Welcome.** This is the discussion for *Chance First: Probability and
-> Statistics from High School Algebra*, a free, open guide for
-> self-study. Report a mistake under Corrections, ask about an idea under
-> Q&A, and share how you taught with it under Teaching. Please read the
-> house rules (CODE_OF_CONDUCT.md) first. Accepted corrections are listed
-> in CORRECTIONS.md. The guide and its web edition:
-> https://nekpress.ca/chance-first/
+> **Welcome.** This is the discussion for two free, open guides for
+> self-study: *Chance First: Probability and Statistics from High School
+> Algebra* (Part 1) and *Undergraduate Statistics, a Second Course*
+> (Part 2). Report a mistake under Corrections, ask about an idea under
+> Q&A, and share how you taught with a guide under Teaching. Every form
+> asks which guide you mean. Please read the house rules
+> (CODE_OF_CONDUCT.md) first. Accepted corrections are listed in
+> CORRECTIONS.md. The guides and their web editions:
+> https://nekpress.ca/chance-first/ and https://nekpress.ca/second-course/
 
-## 4. On launch day (with the guide's version 1.0)
+## 4. On launch day (with version 1.0 of both guides)
 
-1. Publish the website page (`/chance-first/`, with the web edition at
-   `/chance-first/read/`, and a section on `/discuss/`).
+1. Publish the website pages (`/chance-first/` and `/second-course/`, with
+   their web editions at `.../read/`, and a section on `/discuss/`).
 2. Make this repository public:
    `gh repo edit nicholaskarlson/stats-ideas --visibility public --accept-visibility-change-consequences`
-3. Publish the guide on Zenodo.
+3. Publish both guides on Zenodo.
 
-The guide links this repository's Discussions page, so check it opens
+Both guides link this repository's Discussions page, so check it opens
 in a private browser window after step 2.
