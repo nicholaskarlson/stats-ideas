@@ -129,6 +129,8 @@ def check_text() -> list[str]:
             out.append(f"{rel}: insecure link {m.group(0)}")
         if p.suffix == ".md" and re.search(r"\bAP\b", body):
             out.append(f"{rel}: names AP; this repository does not")
+        if re.search(r"BY-NC|NonCommercial|non-commercial", body):
+            out.append(f"{rel}: the guides and this repository are CC BY 4.0, not non-commercial")
     for _, title, page in GUIDES:
         if page not in text("README.md"):
             out.append(f"README.md: must link the page of {title[:30]}..., {page}")

@@ -6,9 +6,9 @@ This repository is licensed in two parts.
 
 1. TEXT (the README, CORRECTIONS, CODE_OF_CONDUCT and CONTRIBUTING files,
    everything in docs/, and the wording of the forms in .github/) is
-   licensed under the Creative Commons Attribution-NonCommercial 4.0
-   International licence (CC BY-NC 4.0):
-   https://creativecommons.org/licenses/by-nc/4.0/legalcode
+   licensed under the Creative Commons Attribution 4.0 International
+   licence (CC BY 4.0):
+   https://creativecommons.org/licenses/by/4.0/legalcode
    Credit: Nicholas Elliott Karlson and contributors, "stats-ideas"
    (NEKpress).
 
@@ -34,5 +34,5 @@ This repository is licensed in two parts.
    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
    SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-The guides themselves are licensed separately, as each one states. Chance
-First is licensed CC BY-NC 4.0; see its first page.
+The guides themselves are licensed separately, as each one states. Both
+are licensed CC BY 4.0; see their first pages.

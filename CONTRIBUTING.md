@@ -30,7 +30,7 @@ says why, so that other readers can see the reasoning.
 
 ## Licence of contributions
 
-The guide is licensed CC BY-NC 4.0. By posting a correction or a
+The guides are licensed CC BY 4.0. By posting a correction or a
 suggested wording, you agree that it may be used in the guide and in this
 repository under that licence. You will be credited by your GitHub user
 name in `CORRECTIONS.md` unless you ask otherwise. Code contributed to

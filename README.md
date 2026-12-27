@@ -4,8 +4,8 @@
 probability and statistics.**
 
 Two guides by Nicholas Elliott Karlson make up a free, open course for
-self-study. Both are licensed CC BY-NC 4.0: free to share and adapt for
-non-commercial purposes, and not for sale.
+self-study. Both are licensed CC BY 4.0: free to share and adapt for any
+purpose, with credit.
 
 - **Part 1: *Chance First: Probability and Statistics from High School
   Algebra*.** For readers who know high school algebra and have never
@@ -70,4 +70,4 @@ it and, unless you ask otherwise, your GitHub user name.
 
 ## Licence
 
-Text: CC BY-NC 4.0. Code: MIT. See `LICENSE`.
+Text: CC BY 4.0. Code: MIT. See `LICENSE`.
